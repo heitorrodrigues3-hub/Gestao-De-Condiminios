@@ -61,11 +61,19 @@ ContaEnergia[] acimaDaMedia = imoveis[0].resumoContasValorAcimaDaMedia();
 ```
 
 ### 4. Comparar Valores Entre Duas Contas
-Para verificar qual entre duas faturas possui o maior valor, utilize o método `compararValorContaEnergia` a partir de uma das contas:
+Para comparar duas contas de energia de um imóvel específico (ou até de imóveis diferentes), siga os passos abaixo:
+
+1. Crie uma variável do tipo `ContaEnergia`, acesse a posição do imóvel desejada seguida por `.getContaPorMes()` e passe como parâmetro o mês da conta que deseja comparar.
+2. Repita o passo 1 para buscar a segunda conta (informando o outro mês).
+3. Chame o método `.comparaValorContaEnergia()` a partir da primeira variável, passando a segunda como parâmetro (validando antes se ambas existem).
 
 ```java
-ContaEnergia maisCara = contaJan.compararValorContaEnergia(contaFev);
-System.out.println("Conta de maior valor: " + maisCara);
+ContaEnergia marco = imoveis[0].getContaPorMes("Março");
+ContaEnergia abril = imoveis[0].getContaPorMes("Abril");
+
+if (marco != null && abril != null) {
+    System.out.println(marco.comparaValorContaEnergia(abril));
+}
 ```
 
 ---
