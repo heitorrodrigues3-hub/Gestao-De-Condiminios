@@ -1,19 +1,20 @@
 # Gestão de Condomínios — Controle de Contas de Energia
 
-Sistema desenvolvido em Java aplicando **Programação Orientada a Objetos (POO)** para gerenciar imóveis de um condomínio e controlar o histórico mensal de consumo e faturamento de energia elétrica.
+Projeto desenvolvido em Java com foco em **Programação Orientada a Objetos (POO)** para gerenciar o registro de imóveis e o histórico mensal de suas contas de energia elétrica.
 
 ---
 
-## Regras de Negócio e Cálculo da Fatura
+## Funcionalidades
 
-O cálculo de cada `ContaEnergia` segue as seguintes regras:
-- **Consumo mensal:** `leituraAtual - leituraAnterior` (em kWh).
-- **Tarifa base:** `R$ 0,92` por kWh consumido.
-- **Faixa de isenção:** Consumos de até **90 kWh** são isentos de impostos/taxas adicionais.
-- **Acréscimos (acima de 90 kWh):**
-  - **2,5%** de taxa de iluminação pública sobre o valor do consumo.
-  - **22%** de ICMS sobre o valor do consumo.
-- **Limite por imóvel:** Cada `Imovel` recebe um código de registro automático (`codigoRegistro`) e comporta até **12 contas de energia**.
+- **Registro automático de imóveis:** Cada instância de `Imovel` recebe um código sequencial único (`codigoRegistro`) controlado por um contador estático da classe.
+- **Armazenamento mensal:** Cada imóvel gerencia um vetor com capacidade para até **12 contas de energia** (`ContaEnergia`).
+- **Cálculo de consumo e tarifa:** Cálculo automático do consumo mensal (`leituraAtual - leituraAnterior`) e do valor total da fatura.
+- **Análises e consultas por imóvel:**
+  - Cálculo do valor médio das contas cadastradas (`calcularValorMedioContas`).
+  - Identificação da conta de maior valor (`contaMaisCara`).
+  - Listagem de todas as contas com valor acima da média (`resumoContasValorAcimaDaMedia`).
+  - Busca de uma fatura específica pelo mês de referência (`getContaPorMes`).
+  - Comparação de valores entre duas contas distintas (`comparaValorContaEnergia`).
 
 ---
 
@@ -88,8 +89,8 @@ A estrutura abaixo representa o relacionamento entre `Imovel` e `ContaEnergia`, 
 
 ## Estrutura do Projeto
 
-- `src/main/java/projectsource/Imovel.java` — Classe responsável por armazenar os dados do imóvel e gerenciar o vetor de até 12 contas de energia.
-- `src/main/java/projectsource/ContaEnergia.java` — Classe que modela cada fatura mensal, suas leituras e cálculos de consumo e valor.
+- `src/main/java/projectsource/Imovel.java` — Classe responsável por armazenar os dados do imóvel e gerenciar o vetor de contas de energia.
+- `src/main/java/projectsource/ContaEnergia.java` — Classe que modela cada fatura mensal, suas leituras e cálculos de valor.
 - `src/main/java/projectsource/App.java` — Classe principal (`main`) contendo a simulação de cadastro de imóveis, inserção de contas e exibição dos relatórios no console.
 
 ---
